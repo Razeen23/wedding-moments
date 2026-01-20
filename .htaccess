@@ -1,0 +1,25 @@
+# Enable PHP processing
+AddHandler application/x-httpd-php .php
+
+# Set default file
+DirectoryIndex index.php index.html
+
+# Enable error reporting (disable in production)
+# php_flag display_errors On
+# php_value error_reporting E_ALL
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect submissions directory
+<FilesMatch "\.(json|txt)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
